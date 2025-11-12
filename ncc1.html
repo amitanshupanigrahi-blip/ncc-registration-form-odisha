@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NCC Form Fill-up</title>
+  <style>
+    :root{
+      --accent:#0b6df2;
+      --card-bg:#ffffff;
+      --muted:#666;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      margin:0;background:#f3f6fb;color:#111;
+      -webkit-font-smoothing:antialiased;
+    }
+    header{
+      background:linear-gradient(90deg,#062c66 0%, #0b6df2 100%);
+      color:#fff;padding:28px 20px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    header h1{margin:0;font-size:20px}
+    .container{max-width:1000px;margin:22px auto;padding:0 16px;}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    @media (max-width:900px){ .grid{grid-template-columns:1fr;}}
+    .card{background:var(--card-bg);border-radius:var(--radius);box-shadow:0 6px 20px rgba(12,20,40,.06);padding:18px;}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    .muted{color:var(--muted);font-size:13px;margin-bottom:12px}
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+      width:100%;padding:10px;border:1px solid #e3e8ef;border-radius:8px;font-size:14px;
+    }
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .two > div{min-width:0}
+    .row{margin-bottom:12px}
+    .btn{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+    .btn.secondary{background:#eef6ff;color:var(--accent);border:1px solid rgba(11,109,242,.12)}
+    .small{font-size:13px;padding:8px 10px}
+    .notice{background:#fff7e6;border-left:4px solid #ffd166;padding:10px;border-radius:8px;margin-bottom:12px}
+    .success{background:#e6ffef;border-left:4px solid #2db67a;padding:10px;border-radius:8px;margin-bottom:12px}
+    .file-preview{font-size:13px;color:var(--muted);margin-top:6px}
+    footer{padding:18px 20px;text-align:center;color:#666;font-size:13px}
+    .iframe-wrap{height:600px;border-radius:10px;overflow:hidden;border:1px solid #e6eefb}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .center{display:flex;align-items:center;gap:10px}
+    .small-muted{font-size:13px;color:#777}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NCC Registration — Form Fillup</h1>
+    <div class="center small-muted">Make sure you have parents' consent if under 18</div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <!-- Left: Custom NCC Form -->
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">NCC Registration Form </h2>
+        <p class="muted">Fill details below. You can download the filled data as CSV or copy it for your records.<BR>
+        RAGHUNATHJEW DEGREE COLLEGE , DEULASAHI , CUTTACK</p>
+
+        <div id="msg-area"></div>
+
+        <form id="nccForm">
+          <div class="row">
+            <label for="fullname">Full Name <span style="color:#b00">*</span></label>
+            <input id="fullname" name="fullname" type="text" required placeholder="First Middle Last" />
+          </div>
+
+          <div class="two">
+            <div class="row">
+              <label for="dob">Date of Birth <span style="color:#b00">*</span></label>
+              <input id="dob" name="dob" type="date" required />
+            </div>
+            <div class="row">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender">
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="two">
+            <div class="row">
+              <label for="phone">Phone <span style="color:#b00">*</span></label>
+              <input id="phone" name="phone" type="tel" pattern="[0-9+\-\s]{6,20}" required placeholder="+91 YOUR PH. NO." />
+            </div>
+            <div class="row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" />
+            </div>
+          </div>
+
+          <div class="row">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="2" placeholder="Permanent address, city, state"></textarea>
+          </div>
+
+
+          <div class="two">
+            <div class="row">
+              <label for="school">School / College</label>
+              <input id="school" name="school" type="text" />
+            </div>
+
+
+            <div class="row">
+              <label for="class">Class / Year</label>
+              <input id="class" name="class" type="text" placeholder="e.g., +3 / 1st Year / 2nd Year / 3rd Year" />
+            </div>
+
+
+             <div class="two">
+            <div class="row">
+              <label for="stream">Stream</label>
+              <input id="stream" name="stream" type="text" placeholder="SCI / ARTS / COMS" />
+            </div>
+          
+
+        </div>
+
+          <div class="row">
+            <label for="unit">Preferred NCC Unit</label>
+            <select id="unit" name="unit">
+              <option value="">Select unit</option>
+              <option>Army</option>
+              <option>Navy</option>
+              <option>Air Force</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <label for="experience">Previous NCC / Training Experience</label>
+            <textarea id="experience" name="experience" rows="2" placeholder="Briefly mention if any"></textarea>
+          </div>
+
+          <div class="row">
+            <label for="photo">Upload Photo (optional)</label>
+            <input id="photo" name="photo" type="file" accept="image/*" />
+            <div id="photoPreview" class="file-preview"></div>
+          </div>
+
+          <div class="row">
+            <label>
+              <input type="checkbox" id="consent" required />
+              I confirm that information given is true and I have parental consent (if under 18). <span style="color:#b00">*</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn">Save & Download CSV</button>
+            <button type="button" id="copyBtn" class="btn secondary small">Copy JSON</button>
+            <button type="button" id="clearBtn" class="btn secondary small">Clear</button>
+          </div>
+        </form>
+
+        <hr style="margin:16px 0" />
+
+        <div class="notice">
+          Tip: If you already have an official Google Form, embed it on the right and ask applicants to use that form. To link a Google Form, replace the <code>GOOGLE_FORM_URL</code> in the right column (WEBSITE DESIGN BY AMITANSHU PANIGRAHI).
+        </div>
+
+      </section>
+
+      <!-- Right: Google Form embed or link -->
+      <aside>
+        <div class="card">
+          <h3>Google Form (Embed)</h3>
+          <p class="muted">If you have a Google Form, paste its "share" link below and click Open/Embed.</p>
+
+          <div class="row">
+            <label for="gformUrl">Google Form URL</label>
+            <input id="gformUrl" placeholder="https://docs.google.com/forms/d/FORM_ID/viewform?usp=sharing" />
+          </div>
+
+          <div class="actions">
+            <button id="embedBtn" class="btn small">Embed/Load Form</button>
+            <button id="openGBtn" class="btn secondary small">Open Google Form</button>
+          </div>
+
+          <p class="muted" style="margin-top:10px">Embedded previews will appear below. If embedding fails, open in a new tab instead.</p>
+
+          <div style="margin-top:12px" id="embedArea">
+            <div class="iframe-wrap card" id="iframeContainer" style="display:none">
+              <iframe id="gformFrame" src="" width="100%" height="100%" frameborder="0" title="Google Form"></iframe>
+            </div>
+          </div>
+
+          <hr style="margin:14px 0" />
+          <h4>Instructions</h4>
+          <ul style="padding-left:18px;margin:0;font-size:14px;color:#555">
+            <li>To embed: get the Google Form **share** link and paste it above, then click <strong>Embed/Load Form</strong>.</li>
+            <li>If your Google Form URL is like <code>https://docs.google.com/forms/d/e/FORM_ID/viewform</code>, you can embed it in an iframe.</li>
+            <li>To auto-submit to a Google Form programmatically you'd need the form's <em>entry.*</em> field names and a server or CORS-friendly endpoint — not covered here (but I can help later).</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    Built for NCC registrations — export the collected CSV and keep records. © NCC Form Tool
+  </footer>
+
+  <script>
+    // ---------- Utilities ----------
+    const form = document.getElementById('nccForm');
+    const msgArea = document.getElementById('msg-area');
+    const photoInput = document.getElementById('photo');
+    const photoPreview = document.getElementById('photoPreview');
+
+    function showMsg(text, type='info') {
+      msgArea.innerHTML = '<div class="' + (type==='ok' ? 'success' : 'notice') + '">' + text + '</div>';
+      setTimeout(()=> msgArea.innerHTML='', 7000);
+    }
+
+    // Preview selected photo file name
+    photoInput.addEventListener('change', () => {
+      const f = photoInput.files[0];
+      if (!f) { photoPreview.textContent = ''; return; }
+      photoPreview.textContent = `Selected: ${f.name} (${Math.round(f.size/1024)} KB)`;
+    });
+
+    // Helper: convert form to object
+    function formToObject() {
+      const fd = new FormData(form);
+      const obj = {};
+      for (const [k,v] of fd.entries()) {
+        if (v instanceof File) {
+          obj[k] = v.name || '';
+        } else obj[k] = v;
+      }
+      // add timestamp
+      obj.submitted_at = new Date().toISOString();
+      return obj;
+    }
+
+    // Convert array/object to CSV (simple)
+    function objToCSV(obj) {
+      const keys = Object.keys(obj);
+      const header = keys.join(',');
+      const row = keys.map(k => {
+        let val = (obj[k] === null || obj[k] === undefined) ? '' : String(obj[k]);
+        // escape quotes, commas, newlines
+        val = val.replace(/"/g, '""');
+        if (val.search(/("|,|\n)/g) >= 0) val = `"${val}"`;
+        return val;
+      }).join(',');
+      return header + "\n" + row;
+    }
+
+    // Download file helper
+    function downloadFile(filename, content, mime='text/csv') {
+      const blob = new Blob([content], {type: mime});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url), 2000);
+    }
+
+    // Submit handler: validate and download CSV
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const data = formToObject();
+      const csv = objToCSV(data);
+      const fname = (data.fullname ? data.fullname.replace(/\s+/g,'_') : 'ncc_reg') + '_' + (new Date().toISOString().slice(0,10)) + '.csv';
+      downloadFile(fname, csv);
+      showMsg('CSV generated and downloaded. You can also copy JSON (button).', 'ok');
+    });
+
+    // Copy JSON button
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const obj = formToObject();
+      const text = JSON.stringify(obj, null, 2);
+      navigator.clipboard?.writeText(text).then(()=> {
+        showMsg('Form JSON copied to clipboard.', 'ok');
+      }).catch(()=> {
+        // fallback: create temporary textarea
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove();
+        showMsg('Form JSON copied (fallback).', 'ok');
+      });
+    });
+
+    // Clear button
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      if (!confirm('Clear all form fields?')) return;
+      form.reset(); photoPreview.textContent = '';
+      showMsg('Form cleared.');
+    });
+
+    // ---------- Google Form embed handlers ----------
+    const gformUrlInput = document.getElementById('gformUrl');
+    const embedBtn = document.getElementById('embedBtn');
+    const openGBtn = document.getElementById('openGBtn');
+    const iframeContainer = document.getElementById('iframeContainer');
+    const gformFrame = document.getElementById('gformFrame');
+
+    function normalizeGFormUrl(url) {
+      if (!url) return '';
+      url = url.trim();
+      // If user gives share link ending with /viewform or /viewform?usp=sharing, use it directly.
+      if (url.includes('docs.google.com/forms')) {
+        // Some links are "viewform" or "edit"; prefer "viewform"
+        url = url.replace('/edit', '/viewform');
+        return url;
+      }
+      return url;
+    }
+
+    embedBtn.addEventListener('click', () => {
+      const raw = gformUrlInput.value;
+      const url = normalizeGFormUrl(raw);
+      if (!url) { alert('Please paste your Google Form share URL.'); return; }
+      // attempt to embed
+      gformFrame.src = url;
+      iframeContainer.style.display = 'block';
+      showMsg('Google Form loaded (embedded). If it doesn\'t load, try opening in a new tab.');
+    });
+
+    openGBtn.addEventListener('click', () => {
+      const url = normalizeGFormUrl(gformUrlInput.value);
+      if (!url) { alert('Please paste your Google Form share URL.'); return; }
+      window.open(url, '_blank');
+    });
+
+    // ---------- Optional: Auto-fill Google Form (notes) ----------
+    /*
+      NOTE:
+      - Programmatic auto-submission into a Google Form requires knowing the "entry.<number>" field names and
+        submitting a POST to the "formResponse" URL. Browsers blocked by CORS will prevent this unless you use a backend.
+      - If you want, I can help create a server-side small script (Node/PHP/Python) that accepts the HTML form
+        and forwards the data to the Google Form's POST endpoint.
+    */
+
+    // small UX: if browser autofill prevents validation, ensure required fields are visible
+    (function focusFirstInvalid() {
+      form.addEventListener('invalid', (e) => {
+        e.preventDefault();
+        e.target.focus();
+      }, true);
+    })();
+  </script>
+</body>
+</html>
